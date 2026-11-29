@@ -7,6 +7,28 @@
 let
   mcp = inputs.mcp-servers.lib;
 
+  awsMcp = pkgs.writeShellApplication {
+    name = "aws-mcp";
+    runtimeInputs = [
+      pkgs.awscli2
+      pkgs.uv
+    ];
+    text = ''
+      default_profile="''${AWS_PROFILE:-default}"
+      profiles=("$default_profile")
+      available_profiles=$(aws configure list-profiles)
+      while IFS= read -r profile; do
+        if [[ -n "$profile" && "$profile" != "$default_profile" ]]; then
+          profiles+=("$profile")
+        fi
+      done <<< "$available_profiles"
+
+      # 環境変数による一覧の上書きを避け、起動時に取得した一覧を使用する
+      unset AWS_MCP_PROXY_PROFILES
+      exec uvx mcp-proxy-for-aws@latest "$@" --profile "''${profiles[@]}"
+    '';
+  };
+
   baseConfig = {
     settings.servers = {
       markitdown-mcp = {
@@ -36,9 +58,8 @@ let
       };
 
       aws-mcp = {
-        command = "uvx";
+        command = lib.getExe awsMcp;
         args = [
-          "mcp-proxy-for-aws@latest"
           "https://aws-mcp.ap-northeast-1.api.aws/mcp"
           "--metadata"
           "AWS_REGION=ap-northeast-1"
@@ -115,7 +136,7 @@ let
           "codex"
         ];
         github.enabled = true;
-        # Codexは${VAR}を展開しないため、シェルのAWS_PROFILEを転送する
+        # プロファイル一覧はラッパーが取得し、通常使うプロファイルだけシェルから転送する
         aws-mcp.env_vars = [ "AWS_PROFILE" ];
         markitdown-mcp.enabled = false;
         chrome-devtools.enabled = false;
