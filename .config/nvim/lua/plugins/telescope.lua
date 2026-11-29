@@ -93,6 +93,19 @@ return {
 				desc = "Find Files",
 			},
 			{
+				"<leader>fm",
+				function()
+					local root = vim.fs.root(0, ".git") or vim.fn.getcwd()
+
+					---@module "telescope.builtin"
+					require("telescope.builtin").find_files({
+						cwd = root,
+						find_command = { "rg", "--files", "--glob", "*.md" },
+					})
+				end,
+				desc = "Find Markdown files",
+			},
+			{
 				"<leader>fF",
 				function()
 					---@module "telescope.builtin"
@@ -141,6 +154,23 @@ return {
 					require("telescope.builtin").current_buffer_fuzzy_find()
 				end,
 				desc = "Find Current Buffer",
+			},
+			{
+				"<leader>fw",
+				function()
+					---@module "telescope-live-grep-args.shortcuts"
+					require("telescope-live-grep-args.shortcuts").grep_word_under_cursor()
+				end,
+				desc = "Grep word under cursor",
+			},
+			{
+				"<leader>fv",
+				function()
+					---@module "telescope-live-grep-args.shortcuts"
+					require("telescope-live-grep-args.shortcuts").grep_visual_selection()
+				end,
+				mode = "x",
+				desc = "Grep visual selection",
 			},
 		},
 		config = function()
