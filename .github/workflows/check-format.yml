@@ -21,7 +21,7 @@ jobs:
       - uses: JohnnyMorganz/stylua-action@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          version: 2.5.2
+          version: 2.6.0
           # CLI arguments
           args: --check .
   luacheck:
