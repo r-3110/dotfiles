@@ -10,7 +10,7 @@ IgnoreSaveConfirmationWithCloseButton = false
 ## Makes the application window frameless.
 # BorderlessWindow = false
 
-## Controls whether the title bar is displayed when the borderless 
+## Controls whether the title bar is displayed when the borderless
 ## window setting is enabled.
 # HideTitlebar = false
 
@@ -30,7 +30,7 @@ IgnoreSaveConfirmationWithCloseButton = false
 ## Specifies the amount of scrolling by the mouse wheel. The default value is 1.
 # LineToScroll = 1
 
-## MouseScrollingUnit sets the mode of mouse scrolling. 
+## MouseScrollingUnit sets the mode of mouse scrolling.
 ## "line" scrolls in lines.
 ## "pixel" scrolls in pixels.
 ## "smart" scrolls in pixels when the amount of scrolling is small, and
@@ -47,9 +47,9 @@ IgnoreSaveConfirmationWithCloseButton = false
 ## Launch goneovim with maximized window size.
 StartMaximizedWindow = true
 
-## Enabling WindowGeometryBasedOnFontmetrics sets the minimum unit of window geometry change 
+## Enabling WindowGeometryBasedOnFontmetrics sets the minimum unit of window geometry change
 ## to the width and height values specified by font metrics.
-## When enabled, maximization with the GonvimMaximize command may not work well due to 
+## When enabled, maximization with the GonvimMaximize command may not work well due to
 ## the combination of screen size and font metrics.
 # WindowGeometryBasedOnFontmetrics = false
 
@@ -60,7 +60,7 @@ RestoreWindowGeometry = false
 ## Editor external font-family, font-siz.
 ## This is the font settings of the graphical UI as an nvim front end.
 ## Fontfamily is
-## In MacOS, 
+## In MacOS,
 # FontFamily = "Monaco"
 ## In Linux
 # FontFamily = "Consolas"
@@ -105,15 +105,15 @@ Clipboard = true
 ## This option specifies a list of modes in which the IME is to be enabled, and goneovim will enable
 ## the IME only in those modes.
 ## It may be useful for users who use the input method editor (e.g. East Asian users).
-## e.g. 
+## e.g.
 ## ModeEnablingIME = ["insert", "cmdline_normal"]
 ## The available mode strings:
 ##   "normal", "insert", "replace", "visual", "visual_select",
 ##    "cmdline_normal", "cmdline_insert", "cmdline_replace", etc.
 # ModeEnablingIME = []
 
-## This option allows you to hide the mouse cursor in the gooneovim window 
-## when you type a key, and to redisplay it when you move the mouse cursor again. 
+## This option allows you to hide the mouse cursor in the gooneovim window
+## when you type a key, and to redisplay it when you move the mouse cursor again.
 # HideMouseWhenTyping = false
 
 ## Draw borders on the GUI side instead of the vertical border and status line that nvim draws.
@@ -183,7 +183,7 @@ ClickEffect = true
 # DiffChangePattern = 1
 
 ## Extra Dock menu option in MacOS
-## You can add a menu with your own command options 
+## You can add a menu with your own command options
 # [Editor.DockmenuActions]
 # hoge = "-u NONE"
 # fuga = "-u NORC"
@@ -195,7 +195,6 @@ ClickEffect = true
 ## '''
 # Ginitvim = ""
 
-
 [Cursor]
 ## Specifies whether the smooth cursor feature is enabled or disabled by a boolean value.
 SmoothMove = true
@@ -203,7 +202,6 @@ SmoothMove = true
 ## Specifies the duration of the animation at the smooth cursor. Default is 55ms.
 ## Note that Goneovim uses the specified value as a base value and makes slight adjustments depending on the distance.
 # Duration = 55
-
 
 ## The palette is used as an input UI for externalized command lines and the Fuzzy-Finder feature built into Goneovim.
 [Palette]
@@ -214,12 +212,10 @@ SmoothMove = true
 ## Specifies the opacity of the command line palette.
 # Transparent = 1.0
 
-
 ## Configure externalized message UI.
 [Message]
 ## Specifies the opacity of the message window.
 # Transparent = 1.0
-
 
 ## The statusline configuration below relates to the display of Goenovim's own external status lines.
 ## If you want to use neovim's status line plugin, you should disable its display.
@@ -242,13 +238,11 @@ SmoothMove = true
 # Left = [ "mode", "filepath", "filename" ]
 # Right = [ "message", "git", "filetype", "fileformat", "fileencoding", "curpos", "lint" ]
 
-
 ## Configure externalized tabline UI.
 [Tabline]
 ## Whether or not to display the external tabline
 # Visible = true
 # ShowIcon = true
-
 
 ## Configure externalized popupmenu UI.
 [Popupmenu]
@@ -276,11 +270,9 @@ SmoothMove = true
 ## Show digit number which can select item for popupmenu
 # ShowDigit = true
 
-
 [ScrollBar]
 ## Specifies whether to show the external scrollbar or not.
 Visible = true
-
 
 [MiniMap]
 ## To view the minimap, launch an additional nvim instance;
@@ -307,11 +299,9 @@ Visible = true
 ## Specify the color to use when selecting items in the sidebar or palette in hexadecimal format
 # AccentColor = "#5596ea"
 
-
 [FileExplore]
 ## Specify the maximum number of items to be displayed in the file explorer.
 # MaxDisplayItems = 30
-
 
 [Workspace]
 ## This setting sets the format of the path string of CWD in the sidebar.
