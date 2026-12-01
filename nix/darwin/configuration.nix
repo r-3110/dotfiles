@@ -82,7 +82,6 @@
       "microsoft-word"
       "microsoft-excel"
       "microsoft-powerpoint"
-      "terminal-browser"
       "slk"
     ];
     # https://apps.apple.com/jp

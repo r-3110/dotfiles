@@ -87,3 +87,6 @@ key = "prefix+shift+l"
 type = "plugin_action"
 command = "herdr-lazy.manage"
 description = "manage Herdr plugins"
+
+[experimental]
+kitty_graphics = true
