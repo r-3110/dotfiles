@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     determinate.url = "github:DeterminateSystems/determinate";
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     home-manager = {
@@ -21,11 +22,11 @@
     };
     nix-darwin = {
       url = "github:LnL7/nix-darwin";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
     version-lsp = {
       url = "github:skanehira/version-lsp";
@@ -35,6 +36,7 @@
   outputs =
     {
       nixpkgs,
+      nixpkgs-darwin,
       home-manager,
       nix-darwin,
       nix-homebrew,
@@ -49,9 +51,9 @@
     let
       # 複数システムをサポートするヘルパー関数
       mkHomeConfiguration =
-        system: username: homeDirectory: extraModules:
+        nixpkgsInput: system: username: homeDirectory: extraModules:
         let
-          pkgs = import nixpkgs {
+          pkgs = import nixpkgsInput {
             inherit system;
             config.allowUnfree = true;
             overlays = [ (import ./nix/overlays/worktrunk.nix) ];
@@ -82,26 +84,30 @@
     in
     {
       # macOS for work
-      homeConfigurations."macos-work" = mkHomeConfiguration "aarch64-darwin" "ryo" "/Users/ryo" [
-        skills.homeManagerModules.default
-        mcp.homeManagerModules.default
-        nix-index-database.homeModules.default
-        ./nix/home/macos-work.nix
-      ];
+      homeConfigurations."macos-work" =
+        mkHomeConfiguration nixpkgs-darwin "aarch64-darwin" "ryo" "/Users/ryo"
+          [
+            skills.homeManagerModules.default
+            mcp.homeManagerModules.default
+            nix-index-database.homeModules.default
+            ./nix/home/macos-work.nix
+          ];
 
       # Linux (x86_64)
-      homeConfigurations."linux" = mkHomeConfiguration "x86_64-linux" "ryo" "/home/ryo" [
+      homeConfigurations."linux" = mkHomeConfiguration nixpkgs "x86_64-linux" "ryo" "/home/ryo" [
         skills.homeManagerModules.default
         mcp.homeManagerModules.default
         ./nix/home/linux.nix
       ];
 
       # デフォルト設定（macOS Apple Silicon）
-      homeConfigurations."macos" = mkHomeConfiguration "aarch64-darwin" "ryo" "/Users/ryo" [
-        skills.homeManagerModules.default
-        mcp.homeManagerModules.default
-        ./nix/home/macos.nix
-      ];
+      homeConfigurations."macos" =
+        mkHomeConfiguration nixpkgs-darwin "aarch64-darwin" "ryo" "/Users/ryo"
+          [
+            skills.homeManagerModules.default
+            mcp.homeManagerModules.default
+            ./nix/home/macos.nix
+          ];
 
       # nix-darwin configuration (macOS for work)
       darwinConfigurations."macos-work" = nix-darwin.lib.darwinSystem {
