@@ -20,5 +20,9 @@ hunk = "latest"
 codex = "latest"
 "npm:oh-my-codex" = "latest"
 
+[env]
+# mise manages OMX updates.
+OMX_AUTO_UPDATE = "0"
+
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
