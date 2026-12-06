@@ -127,11 +127,6 @@
         eval "$(mise activate zsh)"
       fi
 
-      # keychainでSSHエージェントを管理
-      if command -v keychain >/dev/null 2>&1 && [ -f "$HOME/.ssh/id_ed25519" ]; then
-        eval "$(keychain --quiet --immediate --eval "$HOME/.ssh/id_ed25519")"
-      fi
-
       if [ -f "$HOME/.zprofile.private" ]; then
         . "$HOME/.zprofile.private"
       fi
@@ -163,6 +158,29 @@
     };
 
     initContent = ''
+      # 鍵の読み込みは端末上の対話シェルで行い、成功した場合だけ環境変数を取り込む
+      () {
+        local keychain_env
+        if [[ -o interactive && -t 0 && -t 1 && -t 2 && -f "$HOME/.ssh/id_ed25519" ]] &&
+          command -v keychain >/dev/null 2>&1 &&
+          keychain_env=$(keychain add --quiet --eval "$HOME/.ssh/id_ed25519"); then
+          eval "$keychain_env"
+        fi
+      }
+
+      # Herdr Tasksは導入済みで実行可能な場合だけPATHへ追加する
+      () {
+        local task_plugin_root
+        if command -v herdr >/dev/null 2>&1 &&
+          command -v jq >/dev/null 2>&1 &&
+          task_plugin_root=$(herdr plugin list --plugin herdr-tasks --json 2>/dev/null |
+            jq -er '.result.plugins[]? | select(.enabled == true) | .plugin_root // empty' 2>/dev/null) &&
+          [[ -x "$task_plugin_root/bin/htask" ]] &&
+          [[ ":$PATH:" != *":$task_plugin_root/bin:"* ]]; then
+          export PATH="$task_plugin_root/bin:$PATH"
+        fi
+      }
+
       # Enable bash compatibility for some plugins
       # nixによりcompinitは読み込まれる
       # autoload bashcompinit && bashcompinit

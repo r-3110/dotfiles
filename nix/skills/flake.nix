@@ -53,6 +53,10 @@
       url = "github:ogulcancelik/herdr";
       flake = false;
     };
+    herdr-tasks = {
+      url = "github:husniadil/herdr-tasks";
+      flake = false;
+    };
     hunk = {
       url = "github:modem-dev/hunk";
       flake = false;
@@ -90,6 +94,7 @@
               humanlayer
               tuicr
               herdr
+              herdr-tasks
               hunk
               my-skills
               ;

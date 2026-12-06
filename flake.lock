@@ -348,6 +348,22 @@
         "type": "github"
       }
     },
+    "herdr-tasks": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788076958,
+        "narHash": "sha256-2wgaygrTJdtHiPf2sOkAIIbt7FuPBRQ0yS/nxOfFT1U=",
+        "owner": "husniadil",
+        "repo": "herdr-tasks",
+        "rev": "305c9ac978d3cdbafb07f15f031b9295a9a84be5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "husniadil",
+        "repo": "herdr-tasks",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -797,6 +813,7 @@
         "gh-stack": "gh-stack",
         "github-awesome-copilot-skills": "github-awesome-copilot-skills",
         "herdr": "herdr",
+        "herdr-tasks": "herdr-tasks",
         "humanlayer": "humanlayer",
         "hunk": "hunk",
         "mattpocock": "mattpocock",

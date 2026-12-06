@@ -14,6 +14,7 @@
   humanlayer,
   tuicr,
   herdr,
+  herdr-tasks,
   hunk,
   my-skills,
   ...
@@ -81,6 +82,10 @@
         path = herdr;
         subdir = "skills";
       };
+      herdr-tasks = {
+        path = herdr-tasks;
+        subdir = "skills";
+      };
       hunk = {
         path = hunk;
         subdir = "packages/hunk/skills";
@@ -116,6 +121,7 @@
       "grilling"
       "show-me"
       "herdr"
+      "tasks"
       "hunk-review"
       "herdr-jj-workflow"
       "using-jj-workspaces"
