@@ -14,7 +14,7 @@ pipx = "latest"
 fnox = "latest"
 "go:github.com/myuron/lazycwl" = "latest"
 "pipx:sqlit-tui" = { version = "latest", python = "3.14" }
-"pipx:markitdown-mcp" = { version = "0.0.1a8", python = "3.14" }
+"pipx:markitdown-mcp" = { version = "0.0.1a9", python = "3.14" }
 hunk = "latest"
 "github:agavra/tuicr" = "latest"
 codex = "latest"
