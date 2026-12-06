@@ -7,8 +7,20 @@ exclude_untracked = false
 line_numbers = true
 tab_width = 4
 wrap_lines = true
-menu_bar = false
+menu_bar = true
 
 agent_notes = true
 prompt_save_view_preferences = false
 transparent_background = false
+
+[keybindings]
+"hunk-viewed.toggleHunk" = "alt+v"
+"hunk-viewed.toggleFile" = "alt+V"
+"hunk-commit.toggleHunk" = "alt+x"
+"hunk-commit.toggleFile" = "alt+X"
+"hunk-commit.stage" = "alt+s"
+"hunk-commit.commit" = "alt+c"
+"hunk-commit.clearMarks" = "alt+n"
+"hunk-commit.discard" = "alt+d"
+"hunk-gh-review.submit" = "alt+S"
+"hunk-gh-review.reply" = "alt+r"

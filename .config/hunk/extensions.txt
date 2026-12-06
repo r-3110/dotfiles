@@ -1,0 +1,6 @@
+# GitHub repository@commit. Change the commit to select a different revision.
+RubenFricke/hunk-viewed@25b748e0a1b5ba06a80b138985d66327821f273a
+muzomer/hunk-commit@b09b8926260d5a8f5d9826f3fd3dc0d0ea6aa122
+evantravers/hunk-notes-to-markdown@ad9ddcf23fc7e5831e98bcac5bd693f1b9b5fd10
+phl28/hunk-gh-review@d1415964b0a70ad59fd4d6cfc49a958c944ffb62
+dorshinar/hunk-checkpoint@c97d732fcf82cebdd9fef5ad349491ac86983886
