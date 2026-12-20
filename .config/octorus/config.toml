@@ -1,0 +1,8 @@
+editor = "nvim"
+
+[ai]
+reviewer = "codex"
+reviewee = "claude"
+max_iterations = 10
+timeout_secs = 600
+auto_post = false
