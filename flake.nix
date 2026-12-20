@@ -72,6 +72,10 @@
                 llm-agents.packages.${system}.antigravity-cli
                 llm-agents.packages.${system}.claude-code
                 llm-agents.packages.${system}.opencode
+                llm-agents.packages.${system}.hunk
+                llm-agents.packages.${system}.tuicr
+                llm-agents.packages.${system}.agent-desktop
+                llm-agents.packages.${system}.agent-slack
 
                 version-lsp.packages.${system}.default
               ];

@@ -16,6 +16,8 @@
   herdr,
   herdr-tasks,
   hunk,
+  agent-desktop,
+  agent-slack,
   my-skills,
   ...
 }:
@@ -90,6 +92,14 @@
         path = hunk;
         subdir = "packages/hunk/skills";
       };
+      agent-desktop = {
+        path = agent-desktop;
+        subdir = "skills";
+      };
+      agent-slack = {
+        path = agent-slack;
+        subdir = "skills";
+      };
       my-skills = {
         path = my-skills;
       };
@@ -123,6 +133,8 @@
       "herdr"
       "tasks"
       "hunk-review"
+      "agent-desktop"
+      "agent-slack"
       "herdr-jj-workflow"
       "using-jj-workspaces"
     ];

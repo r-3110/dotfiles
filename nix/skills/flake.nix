@@ -61,6 +61,14 @@
       url = "github:modem-dev/hunk";
       flake = false;
     };
+    agent-desktop = {
+      url = "github:vercel-labs/agent-desktop";
+      flake = false;
+    };
+    agent-slack = {
+      url = "github:stablyai/agent-slack";
+      flake = false;
+    };
     ayghri = {
       url = "github:ayghri/i-have-adhd";
       flake = false;
@@ -96,6 +104,8 @@
               herdr
               herdr-tasks
               hunk
+              agent-desktop
+              agent-slack
               my-skills
               ;
           }
