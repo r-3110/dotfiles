@@ -16,6 +16,9 @@
   # Disable nix management (using Determinate instead)
   nix.enable = false;
 
+  # tailscaled を launchd デーモンとして常駐 (herdr-mobile-relay の Tailscale Serve 用)
+  services.tailscale.enable = true;
+
   nix-homebrew = {
     # Install Homebrew under the default prefix
     enable = true;
