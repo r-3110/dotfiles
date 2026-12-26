@@ -9,7 +9,7 @@ return {
 		-- Optional: set up common keybindings
 		keys = {
 			{
-				"<leader>pd",
+				"gdd",
 				function()
 					require("overlook.api").peek_definition()
 				end,
