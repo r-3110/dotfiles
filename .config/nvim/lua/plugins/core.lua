@@ -5,7 +5,7 @@ return {
 	dependencies = {
 		"rebelot/kanagawa.nvim",
 		"sainnhe/everforest",
-		"nordtheme/vim",
+		"folke/tokyonight.nvim",
 		"Mofiqul/dracula.nvim",
 	},
 	---@module "lazyvim"
@@ -20,7 +20,6 @@ return {
 			"dracula",
 			"catppuccin",
 			"everforest",
-			"nord",
 		}
 
 		-- ランダム選択
