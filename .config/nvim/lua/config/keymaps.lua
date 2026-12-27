@@ -42,5 +42,4 @@ vim.keymap.set("v", "g<C-x>", function()
 	require("dial.map").manipulate("decrement", "gvisual")
 end)
 
--- skkeleton keymaps
-vim.keymap.set({ "i", "c" }, [[<C-j>]], [[<Plug>(skkeleton-enable)]], { noremap = false })
+vim.keymap.set({ "i", "c" }, "<C-j>", "<Plug>(goda-skk-enable)", { remap = true })

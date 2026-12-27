@@ -1,5 +1,14 @@
 --@see https://cmp.saghen.dev/
 
+local function skk_converting()
+	if not vim.g["goda_skk#enabled"] then
+		return false
+	end
+
+	local phase = vim.g["goda_skk#state"].phase
+	return phase == "input:okurinasi" or phase == "input:okuriari" or phase == "henkan"
+end
+
 ---@module "lazy"
 ---@type LazyPluginSpec
 return {
@@ -26,6 +35,14 @@ return {
 	---@module "blink.cmp"
 	---@type blink.cmp.Config
 	opts = {
+		enabled = function()
+			return not skk_converting()
+		end,
+		cmdline = {
+			sources = function()
+				return skk_converting() and {} or { "buffer", "cmdline" }
+			end,
+		},
 		sources = {
 			default = { "npm", "wezterm", "lazydev", "emoji", "lsp", "path", "buffer" },
 			providers = {
