@@ -20,6 +20,7 @@
     mise
     ecspresso
     herdr
+    wl-clipboard
   ];
 
   # Linux固有の設定をここに追加
