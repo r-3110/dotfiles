@@ -1,0 +1,11 @@
+session:
+  name: default
+mode: non-strict
+workspaces:
+  - name: Dashboard
+    focus: true
+    tabs:
+      - label: Dashboard
+        focus: true
+        panes:
+          - command: wtfutil

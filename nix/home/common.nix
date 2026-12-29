@@ -294,6 +294,9 @@
     "herdr/config.toml".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/herdr/config.toml";
 
+    "herdr/plugins/config/layout/config-default.yaml".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/herdr/config-default.yaml";
+
     "herdr/plugins/config/herdr-lazy/plugins.list".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/herdr-lazy/plugins.list";
 

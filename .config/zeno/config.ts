@@ -1,47 +1,34 @@
 import { defineConfig } from "@yuki-yano/zeno";
 
-// deno-lint-ignore no-unused-vars
-export default defineConfig(({ projectRoot, currentDirectory }) => ({
+const waitingAgents = [
+  ".result.snapshot as $s",
+  "| ($s.workspaces | map({key: .workspace_id, value: .label}) | from_entries) as $names",
+  '| [$s.agents[] | select(.agent_status == "blocked")]',
+  '| if length == 0 then "No agents waiting" | halt_error(1)',
+  '  else .[] | [.pane_id, ($names[.workspace_id] // .workspace_id), (.name // .agent)] | join("  ") end',
+].join(" ");
+
+export default defineConfig(() => ({
   snippets: [
     {
-      name: "zellij restore session",
-      keyword: "zr",
-      snippet: `zellij attach "$(zellij list-sessions --short | fzf --prompt='zellij session: ' --height=40% --reverse)"`,
+      name: "open dashboard",
+      keyword: "hdb",
+      snippet: "wtfutil",
     },
     {
-      name: "open ai-agents with zellij",
-      keyword: "zai",
-      snippet: `zellij --layout ${projectRoot}/.config/zellij/ai-agent.kdl`,
+      name: "focus a Herdr agent waiting for input",
+      keyword: "hwait",
+      snippet: [
+        "(set -o pipefail;",
+        "agents=$(herdr api snapshot | jq -r '" + waitingAgents + "')",
+        "&& choice=$(printf '%s\\n' \"$agents\" | fzf --prompt='Herdr: ' --height=40% --reverse)",
+        '&& herdr agent focus "${choice%% *}")',
+      ].join(" "),
     },
     {
-      name: "open editor with term with zellij",
-      keyword: "zet",
-      snippet: `zellij --layout ${projectRoot}/.config/zellij/editor-with-term.kdl`,
-    },
-    {
-      name: "open lazy with zellij",
-      keyword: "zl",
-      snippet: `zellij --layout ${projectRoot}/.config/zellij/lazy.kdl`,
-    },
-    {
-      name: "open copilot with tmux",
-      keyword: "tac",
-      snippet: "tmux new-session -A -s copilot copilot",
-    },
-    {
-      name: "open gemini with tmux",
-      keyword: "tag",
-      snippet: "tmux new-session -A -s gemini gemini",
-    },
-    {
-      name: "open claude with tmux",
-      keyword: "tacc",
-      snippet: "tmux new-session -A -s claude claude",
-    },
-    {
-      name: "open codex with tmux",
-      keyword: "taco",
-      snippet: "tmux new-session -A -s codex codex",
+      name: "list ready tasks across all projects",
+      keyword: "hready",
+      snippet: "htask list --ready --all-projects",
     },
     {
       name: "list dotfiles secrets",
