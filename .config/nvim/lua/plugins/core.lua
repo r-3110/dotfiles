@@ -4,7 +4,7 @@ return {
 	"LazyVim/LazyVim",
 	dependencies = {
 		"rebelot/kanagawa.nvim",
-		"sainnhe/everforest",
+		"craftzdog/solarized-osaka.nvim",
 		"folke/tokyonight.nvim",
 		"Mofiqul/dracula.nvim",
 	},
@@ -19,7 +19,7 @@ return {
 			"tokyonight",
 			"dracula",
 			"catppuccin",
-			"everforest",
+			"solarized-osaka",
 		}
 
 		-- ランダム選択
