@@ -32,8 +32,10 @@
     ghq
     git
     git-open
+    gws
     mergiraf
     worktrunk
+    wtfutil
     jq
     lazydocker
     lazygit
@@ -285,6 +287,9 @@
 
     "wezterm".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/wezterm";
+
+    "wtf/config.yml".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/wtf/config.yml";
 
     "herdr/config.toml".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/herdr/config.toml";

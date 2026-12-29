@@ -1,0 +1,151 @@
+wtf:
+  colors:
+    border:
+      normal: darkslategray
+      focusable: slategray
+      focused: deepskyblue
+  grid:
+    columns: [0, 0, 0]
+    rows: [8, 10, 0, 0]
+  mods:
+    resourceusage:
+      enabled: true
+      title: System
+      position: { top: 0, left: 0, width: 1, height: 1 }
+      refreshInterval: 1s
+      cpuCombined: true
+      graphIcon: "█"
+      graphStars: 24
+
+    prettyweather:
+      enabled: true
+      title: Weather
+      position: { top: 0, left: 1, width: 1, height: 1 }
+      refreshInterval: 30m
+      city: Tokyo
+      language: ja
+      view: "0"
+
+    blocked:
+      type: cmdrunner
+      enabled: true
+      title: Herdr · Waiting for input
+      position: { top: 0, left: 2, width: 1, height: 1 }
+      refreshInterval: 10s
+      cmd: sh
+      args:
+        - -c
+        - |
+          snapshot=$(herdr api snapshot) || { echo 'Herdr unavailable'; exit 0; }
+          printf '%s\n' "$snapshot" | jq -r '
+            .result.snapshot as $s
+            | ($s.workspaces | map({key: .workspace_id, value: .label}) | from_entries) as $names
+            | [$s.agents[] | select(.agent_status == "blocked")]
+            | if length == 0 then "No agents waiting"
+              else .[] | "\(.pane_id)  \($names[.workspace_id] // .workspace_id)  \(.name // .agent)"
+              end'
+
+    reviews:
+      type: cmdrunner
+      enabled: true
+      title: GitHub · Review requests / Failed checks
+      position: { top: 1, left: 0, width: 2, height: 1 }
+      refreshInterval: 5m
+      cmd: sh
+      args:
+        - -c
+        - |
+          show_prs() {
+            gh search prs --state=open --limit=3 --json=repository,number,title \
+              --template '{{range .}}{{.repository.nameWithOwner}} #{{.number}} {{.title}}{{"\n"}}{{else}}None{{"\n"}}{{end}}' \
+              "$@" || echo 'GitHub unavailable'
+          }
+          echo 'Review requests'
+          show_prs --review-requested=@me
+          echo 'My PRs · Failed checks'
+          show_prs --author=@me --checks=failure
+
+    tasks:
+      type: cmdrunner
+      enabled: true
+      title: Herdr · Ready tasks
+      position: { top: 1, left: 2, width: 1, height: 1 }
+      refreshInterval: 1m
+      cmd: htask
+      args: [list, --ready, --all-projects]
+
+    ports:
+      type: cmdrunner
+      enabled: true
+      title: Listening TCP ports
+      position: { top: 2, left: 2, width: 1, height: 1 }
+      refreshInterval: 10s
+      cmd: sh
+      args:
+        - -c
+        - |
+          command -v lsof >/dev/null || { echo 'lsof unavailable'; exit 0; }
+          lsof -nP -iTCP -sTCP:LISTEN -Fcn |
+            awk '
+              /^c/ { process = substr($0, 2) }
+              /^n/ { print substr($0, 2), process; found = 1 }
+              END { if (!found) print "No visible TCP listeners" }
+            ' | sort -u
+
+    feedreader:
+      enabled: true
+      title: Releases
+      position: { top: 3, left: 2, width: 1, height: 1 }
+      refreshInterval: 30m
+      feeds:
+        - https://github.com/herdrdev/herdr/releases.atom
+        - https://github.com/neovim/neovim/releases.atom
+      aliases: [Herdr, Neovim]
+      feedLimit: 3
+      showSource: true
+
+    calendar:
+      type: cmdrunner
+      enabled: true
+      title: Google Calendar · Today
+      position: { top: 2, left: 0, width: 2, height: 1 }
+      refreshInterval: 5m
+      cmd: sh
+      args:
+        - -c
+        - |
+          agenda=$(gws calendar +agenda --today --timezone Asia/Tokyo --format json) || {
+            echo 'Calendar unavailable. Check gws auth status.'
+            exit 0
+          }
+          printf '%s\n' "$agenda" | jq -r '
+            if (.events | length) == 0 then "No events today"
+            else .events[] |
+              (if (.start | length) == 10 then "All day"
+               else "\(.start[11:16])-\(.end[11:16])" end) + "  " + .summary
+            end'
+
+    gmail:
+      type: cmdrunner
+      enabled: true
+      title: Gmail · Unread
+      position: { top: 3, left: 0, width: 2, height: 1 }
+      refreshInterval: 5m
+      cmd: sh
+      args:
+        - -c
+        - |
+          inbox=$(gws gmail +triage --query 'in:inbox is:unread' --max 5 --format json) || {
+            echo 'Gmail unavailable. Check gws auth status.'
+            exit 0
+          }
+          if [ -z "$inbox" ]; then
+            echo 'No unread mail'
+            exit 0
+          fi
+          printf '%s\n' "$inbox" | jq -r '
+            if (.messages | length) == 0 then "No unread mail"
+            else .messages[] |
+              (.from | sub(" *<[^>]+>$"; "") | if . == "" then "?" else . end) as $sender
+              | "\($sender) · \(.subject)" | gsub("[[:cntrl:]]"; " ")
+            end'
