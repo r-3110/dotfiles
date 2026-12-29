@@ -1,16 +1,17 @@
---@see https://github.com/lambdalisue/vim-kensaku
---@see https://github.com/yuki-yano/fuzzy-motion.vim
+--@see https://github.com/airRnot1106/goda-ks.vim
+--@see https://github.com/airRnot1106/goda-fm.vim
 
 ---@type LazyPluginSpec[]
 return {
 	-- searchやcommand時の遅延読み込みだと動作が遅くなるため、起動時に読み込む
 	{
-		"lambdalisue/kensaku.vim",
-		dependencies = { "vim-denops/denops.vim" },
+		"airRnot1106/goda-ks.vim",
+		dependencies = { "Shougo/goda.vim" },
+		build = "go build -o bin/goda-ks .",
 	},
 	{
 		"lambdalisue/kensaku-search.vim",
-		dependencies = { "lambdalisue/kensaku.vim" },
+		dependencies = { "airRnot1106/goda-ks.vim" },
 		keys = {
 			{ "/", mode = "n" },
 		},
@@ -25,12 +26,13 @@ return {
 	},
 	{
 		"lambdalisue/kensaku-command.vim",
-		dependencies = { "lambdalisue/kensaku.vim" },
+		dependencies = { "airRnot1106/goda-ks.vim" },
 		event = "CmdlineEnter",
 	},
 	{
-		"yuki-yano/fuzzy-motion.vim",
-		dependencies = { "lambdalisue/kensaku.vim" },
+		"airRnot1106/goda-fm.vim",
+		dependencies = { "Shougo/goda.vim", "airRnot1106/goda-ks.vim" },
+		build = "go build -o bin/goda-fm .",
 		event = "VeryLazy",
 		keys = {
 			{
