@@ -176,6 +176,8 @@ return {
 		config = function()
 			---@module "telescope"
 			local telescope = require("telescope")
+			---@module "telescope.actions"
+			local actions = require("telescope.actions")
 			---@module "telescope.actions.state"
 			local action_state = require("telescope.actions.state")
 			---@module "telescope-live-grep-args.actions"
@@ -252,7 +254,8 @@ return {
 								["<C-g>"] = smart_quote_prompt({ postfix = " --no-ignore" }),
 								["<C-a>"] = smart_quote_prompt({ postfix = " --hidden" }),
 								-- freeze the current list and start a fuzzy search in the frozen list
-								["<C-space>"] = lga_actions.to_fuzzy_refine,
+								["<C-space>"] = actions.to_fuzzy_refine,
+								["<C-@>"] = actions.to_fuzzy_refine, -- Ctrl+Space を NUL として送る端末向け
 							},
 						},
 						-- ... also accepts theme settings, for example:
