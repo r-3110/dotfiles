@@ -30,6 +30,26 @@ jobs:
       - uses: actions/checkout@v7
       - name: Luacheck linter
         uses: lunarmodules/luacheck@v1
+  emmylua:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Neovim
+        uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: stable
+      - uses: jdx/mise-action@v5
+      - name: Install Neovim plugins
+        env:
+          XDG_CONFIG_HOME: ${{ github.workspace }}/.config
+          HERDR_ENV: "1"
+        run: mise exec hunk@latest -- nvim --headless "+Lazy! install" +qa
+      - name: Check Neovim Lua
+        run: |
+          VIMRUNTIME="$(nvim --headless -u NONE -i NONE -c 'lua io.write(vim.env.VIMRUNTIME)' -c qa)"
+          export VIMRUNTIME
+          mise run check-lua
   deno-lint:
     runs-on: ubuntu-latest
     steps:

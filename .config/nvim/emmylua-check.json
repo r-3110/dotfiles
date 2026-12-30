@@ -1,12 +1,7 @@
 {
   "workspace": {
-    "library": [
-      "~/.nix-profile/share/nvim/runtime/lua",
-      "~/.local/share/nvim/lazy"
-    ],
-    "moduleMap": [
-      { "pattern": "^.+?\\.lua\\.", "replace": "" }
-    ]
+    "library": ["${env:VIMRUNTIME}/lua", "~/.local/share/nvim/lazy"],
+    "moduleMap": [{ "pattern": "^.+?\\.lua\\.", "replace": "" }]
   },
   "diagnostics": {
     "globals": ["vim", "LazyVim", "AutoSaveSetup"]
