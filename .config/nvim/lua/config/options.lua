@@ -33,5 +33,8 @@ vim.opt.spelllang = { "en", "cjk" }
 --- LazyVimのピッカーをtelescopeに設定
 vim.g.lazyvim_picker = "telescope"
 
+--- LazyVimのファイラーをSnacks Explorerに設定
+vim.g.lazyvim_explorer = "snacks"
+
 --- Allow local nvim config files
 vim.o.exrc = true
