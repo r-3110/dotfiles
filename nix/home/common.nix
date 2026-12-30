@@ -42,11 +42,9 @@
     neovim
     ripgrep
     sheldon
-    tmux
     uv
     yazi
     yq-go
-    zellij
     jujutsu
     jjui
     ov
@@ -305,9 +303,6 @@
 
     "octorus/config.toml".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/octorus/config.toml";
-
-    "tmux/tmux.conf".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/tmux/tmux.conf";
 
     "sheldon".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/sheldon";

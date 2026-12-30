@@ -111,11 +111,6 @@ return {
 		keymap = {
 			["<Tab>"] = {
 				"snippet_forward",
-				function() -- sidekick next edit suggestion
-					---@module "sidekick"
-					local sidekick = require("sidekick")
-					return sidekick.nes_jump_or_apply()
-				end,
 				"fallback",
 			},
 		},
