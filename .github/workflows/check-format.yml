@@ -41,12 +41,12 @@ jobs:
           version: stable
       - uses: jdx/mise-action@v5
         with:
-          install_args: cargo:emmylua_check
+          install_args: cargo:emmylua_check hunk
       - name: Install Neovim plugins
         env:
           XDG_CONFIG_HOME: ${{ github.workspace }}/.config
           HERDR_ENV: "1"
-        run: mise exec hunk@latest -- nvim --headless "+Lazy! install" +qa
+        run: mise exec hunk -- nvim --headless "+Lazy! install" +qa
       - name: Check Neovim Lua
         run: |
           VIMRUNTIME="$(nvim --headless -u NONE -i NONE -c 'lua io.write(vim.env.VIMRUNTIME)' -c qa)"
