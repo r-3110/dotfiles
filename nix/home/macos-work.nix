@@ -8,7 +8,6 @@
 
 {
   home.packages = with pkgs; [
-    macskk
     wezterm
     neovide
     raycast
