@@ -13,8 +13,10 @@ return {
 		event = "BufReadPost",
 		config = function()
 			---@module "conflict"
+			local conflict = require("conflict")
+
 			---@type ConflictConfig
-			require("conflict").setup({
+			local opts = {
 				default_mappings = {
 					current = "<leader>gxc",
 					incoming = "<leader>gxt",
@@ -32,7 +34,8 @@ return {
 					incoming = "DiffAdd",
 					ancestor = "DiffChange",
 				},
-			})
+			}
+			conflict.setup(opts)
 		end,
 	},
 	{
@@ -60,7 +63,6 @@ return {
 			{
 				"gz",
 				function()
-					---@module "hunkfold"
 					require("hunkfold").toggle()
 				end,
 				desc = "Fold to git hunks",

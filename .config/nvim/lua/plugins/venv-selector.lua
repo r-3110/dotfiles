@@ -13,7 +13,7 @@ return {
 		{
 			"<Leader>ve",
 			function()
-				vim.cmd("VenvSelect")
+				vim.cmd.VenvSelect()
 			end,
 			desc = "Open VenvSelect",
 			noremap = true,

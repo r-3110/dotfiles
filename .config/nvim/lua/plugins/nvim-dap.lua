@@ -12,7 +12,6 @@ return {
 		{
 			"<Leader>du",
 			function()
-				---@module "dapui"
 				require("dapui").toggle()
 			end,
 			desc = "Toggle DAP UI",
@@ -20,7 +19,6 @@ return {
 		{
 			"<Leader>db",
 			function()
-				---@module "dap"
 				require("dap").toggle_breakpoint()
 			end,
 			desc = "Toggle DAP Breakpoint",
@@ -35,7 +33,6 @@ return {
 					"mfussenegger/nvim-dap-python",
 					ft = "python",
 					config = function()
-						---@module "dap-python"
 						require("dap-python").setup("uv")
 					end,
 				},
@@ -115,7 +112,6 @@ return {
 		end
 
 		vim.keymap.set("n", "<leader>dl", function()
-			---@module "osv"
 			---@diagnostic disable-next-line: assign-type-mismatch
 			require("osv").launch({ port = 8086 })
 		end, { desc = "launch lua debugger in neovim", noremap = true })

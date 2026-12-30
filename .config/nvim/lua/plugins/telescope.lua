@@ -46,7 +46,6 @@ return {
 			{
 				"<leader>fb",
 				function()
-					---@module "telescope.builtin"
 					require("telescope.builtin").buffers()
 				end,
 				desc = "Buffers",
@@ -54,7 +53,6 @@ return {
 			{
 				"<leader>fB",
 				function()
-					---@module "telescope.builtin"
 					require("telescope.builtin").buffers({
 						show_all_buffers = true,
 						sort_mru = true,
@@ -66,7 +64,6 @@ return {
 			{
 				"<leader>fc",
 				function()
-					---@module "telescope.builtin"
 					require("telescope.builtin").find_files({
 						cwd = vim.fn.stdpath("config"),
 					})
@@ -77,7 +74,6 @@ return {
 			{
 				"<leader>fC",
 				function()
-					---@module "telescope.builtin"
 					require("telescope.builtin").find_files({
 						cwd = require("lazyvim.util").root(),
 					})
@@ -87,7 +83,6 @@ return {
 			{
 				"<leader>ff",
 				function()
-					---@module "telescope.builtin"
 					require("telescope.builtin").find_files()
 				end,
 				desc = "Find Files",
@@ -97,7 +92,6 @@ return {
 				function()
 					local root = vim.fs.root(0, ".git") or vim.fn.getcwd()
 
-					---@module "telescope.builtin"
 					require("telescope.builtin").find_files({
 						cwd = root,
 						find_command = { "rg", "--files", "--glob", "*.md" },
@@ -108,7 +102,6 @@ return {
 			{
 				"<leader>fF",
 				function()
-					---@module "telescope.builtin"
 					require("telescope.builtin").find_files({
 						cwd = vim.fn.expand("%:p:h"),
 					})
@@ -118,7 +111,6 @@ return {
 			{
 				"<leader>fg",
 				function()
-					---@module "telescope.builtin"
 					require("telescope.builtin").git_files()
 				end,
 				desc = "Find Files (git-files)",
@@ -126,7 +118,6 @@ return {
 			{
 				"<leader>gs",
 				function()
-					---@module "telescope.builtin"
 					require("telescope.builtin").git_status()
 				end,
 				desc = "Git Modified Files",
@@ -134,7 +125,6 @@ return {
 			{
 				"<leader>fl",
 				function()
-					---@module "telescope"
 					require("telescope").extensions.live_grep_args.live_grep_args()
 				end,
 				desc = "Live Grep",
@@ -142,7 +132,6 @@ return {
 			{
 				"<leader>fp",
 				function()
-					---@module "telescope"
 					require("telescope").extensions.project.project({})
 				end,
 				desc = "Projects",
@@ -150,7 +139,6 @@ return {
 			{
 				"<leader>fo",
 				function()
-					---@module "telescope.builtin"
 					require("telescope.builtin").current_buffer_fuzzy_find()
 				end,
 				desc = "Find Current Buffer",
@@ -158,7 +146,6 @@ return {
 			{
 				"<leader>fw",
 				function()
-					---@module "telescope-live-grep-args.shortcuts"
 					require("telescope-live-grep-args.shortcuts").grep_word_under_cursor()
 				end,
 				desc = "Grep word under cursor",
@@ -166,7 +153,6 @@ return {
 			{
 				"<leader>fv",
 				function()
-					---@module "telescope-live-grep-args.shortcuts"
 					require("telescope-live-grep-args.shortcuts").grep_visual_selection()
 				end,
 				mode = "x",

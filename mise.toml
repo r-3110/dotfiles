@@ -1,0 +1,5 @@
+[tools]
+"cargo:emmylua_check" = "0.25.1"
+
+[tasks.check-lua]
+run = "emmylua_check -c .config/nvim/emmylua-check.json .config/nvim"

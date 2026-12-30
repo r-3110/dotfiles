@@ -14,8 +14,8 @@ return {
 				cmd = { "pyright-langserver", "--stdio" },
 				languages = { "python" },
 			},
-			["lua-language-server"] = {
-				cmd = { "lua-language-server" },
+			emmylua_ls = {
+				cmd = { "emmylua_ls" },
 				languages = { "lua" },
 			},
 			vtsls = {

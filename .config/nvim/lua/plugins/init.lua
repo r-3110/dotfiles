@@ -50,15 +50,20 @@ return {
 
       opts.sections.lualine_x = {
         snacks.profiler.status(),
+        -- NoiceStatus の get / has を EmmyLua が認識できない。
          -- stylua: ignore
         {
+          ---@diagnostic disable-next-line: undefined-field
           function() return require("noice").api.status.command.get() end,
+          ---@diagnostic disable-next-line: undefined-field
           cond = function() return package.loaded["noice"] and require("noice").api.status.command.has() end,
           color = function() return { fg = snacks.util.color("Statement") } end,
         },
         -- stylua: ignore
         {
+          ---@diagnostic disable-next-line: undefined-field
           function() return require("noice").api.status.mode.get() end,
+          ---@diagnostic disable-next-line: undefined-field
           cond = function() return package.loaded["noice"] and require("noice").api.status.mode.has() end,
           color = function() return { fg = snacks.util.color("Constant") } end,
         },

@@ -8,7 +8,6 @@ return {
 	{
 		"atiladefreitas/lazyclip",
 		config = function()
-			---@module "lazyclip"
 			require("lazyclip").setup({
 				-- your custom config here (optional)
 			})
@@ -17,7 +16,7 @@ return {
 			{
 				"<leader>lc",
 				function()
-					vim.cmd("LazyClip")
+					vim.cmd.LazyClip()
 				end,
 				desc = "Open Clipboard Manager",
 			},
@@ -41,14 +40,14 @@ return {
 			{
 				"<leader>cfp",
 				function()
-					vim.cmd("CopyReference file")
+					vim.cmd.CopyReference("file")
 				end,
 				desc = "Copy relative file path to the clipboard",
 			},
 			{
 				"<leader>cfl",
 				function()
-					vim.cmd("CopyReference line")
+					vim.cmd.CopyReference("line")
 				end,
 				mode = { "n", "v" },
 				desc = "Copy file:line reference",

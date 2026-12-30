@@ -11,7 +11,6 @@ return {
 		---@type grug.far.OptionsOverride
 		local options = {}
 
-		---@module "grug-far"
 		require("grug-far").setup(options)
 	end,
 }

@@ -4,8 +4,9 @@ return {
 	-- lazy-load schemastore when needed
 	before_init = function(_, new_config)
 		---@diagnostic disable-next-line: inject-field
+		new_config.settings = new_config.settings or {}
+		new_config.settings.json = new_config.settings.json or {}
 		new_config.settings.json.schemas = new_config.settings.json.schemas or {}
-		---@module "schemastore"
 		vim.list_extend(new_config.settings.json.schemas, require("schemastore").json.schemas())
 	end,
 	settings = {

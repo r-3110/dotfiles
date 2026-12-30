@@ -28,6 +28,8 @@ return {
 
 					notify.setup(notifyConfig)
 
+					-- nvim-notify は __call で関数として呼び出せる。
+					---@diagnostic disable-next-line: assign-type-mismatch
 					vim.notify = notify
 
 					-- 通知を強制的に閉じる
@@ -41,19 +43,27 @@ return {
 			---@module "noice"
 			local noice = require("noice")
 
+			-- NoicePresets は真偽値も許容するが、EmmyLua は Noice の既定値から各項目を設定テーブルと推論する。
+			-- true / false が型不一致と判定されるため、別変数で真偽値を検査してから NoicePresets に渡す。
+			---@type table<string, boolean>
+			local presets = {
+				bottom_search = true,
+				command_palette = true,
+				long_message_to_split = true,
+				inc_rename = false,
+				lsp_doc_border = true,
+			}
+
+			-- Noice は省略した設定とビューを既定値から補う。
 			---@type NoiceConfig
+			---@diagnostic disable-next-line: missing-fields
 			local noiceConfig = {
 				---@type NoicePresets
-				presets = {
-					bottom_search = true,
-					command_palette = true,
-					long_message_to_split = true,
-					inc_rename = false,
-					lsp_doc_border = true,
-				},
+				presets = presets,
 				notify = {
 					enabled = false,
 				},
+				---@diagnostic disable-next-line: missing-fields
 				views = {
 					hover = {
 						size = {

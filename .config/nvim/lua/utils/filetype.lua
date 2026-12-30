@@ -37,10 +37,10 @@ M.my_filetype_rules = {
 -- [[
 -- filetypeを返す関数
 -- yamlファイルの中身を確認し、CloudFormationテンプレートなら"yaml.cfn"を返す。
----@param path string
+---@param _path string
 ---@param bufnr integer
 ---@return string
-M.checkCfn = function(path, bufnr) -- luacheck: ignore path
+M.checkCfn = function(_path, bufnr)
 	for _, line in ipairs(vim.api.nvim_buf_get_lines(bufnr, 0, 10, false)) do
 		if line:match("AWSTemplateFormatVersion") then
 			return "yaml.cfn"

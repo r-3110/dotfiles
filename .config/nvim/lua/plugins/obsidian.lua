@@ -25,6 +25,8 @@ return {
 		-- see below for full list of optional dependencies 👇
 	},
 	---@module "obsidian"
+	-- USE_OBSIDIAN が未設定の環境では型定義が未インストール。
+	---@diagnostic disable-next-line: type-not-found
 	---@type obsidian.config.ClientOpts
 	---@diagnostic disable: missing-fields
 	opts = {

@@ -9,7 +9,6 @@ return {
 		version = "*",
 		event = { "CursorHold", "CursorHoldI" },
 		config = function()
-			---@module "mini.cursorword"
 			require("mini.cursorword").setup({})
 		end,
 	},
@@ -17,7 +16,6 @@ return {
 		"petertriho/nvim-scrollbar",
 		event = "BufReadPost",
 		config = function()
-			---@module "scrollbar"
 			require("scrollbar").setup({
 				providers = { gitsigns = true },
 			})

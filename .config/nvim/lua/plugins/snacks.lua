@@ -17,7 +17,6 @@ return {
 		{
 			"<leader>.",
 			function()
-				---@module "snacks"
 				require("snacks").scratch()
 			end,
 			desc = "Toggle Scratch Buffer",
@@ -25,7 +24,6 @@ return {
 		{
 			"<leader>S",
 			function()
-				---@module "snacks"
 				require("snacks").scratch.select()
 			end,
 			desc = "Select Scratch Buffer",
@@ -33,14 +31,12 @@ return {
 		{
 			"<leader>e",
 			function()
-				---@module "snacks"
 				require("snacks").explorer()
 			end,
 			desc = "Toggle Snacks Explorer",
 		},
 	},
-	---@module "snacks"
-	--- @type snacks.Config
+	---@type snacks.Config
 	opts = {
 		terminal = {
 			win = {

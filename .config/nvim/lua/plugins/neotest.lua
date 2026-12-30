@@ -22,16 +22,18 @@ return {
 		{
 			"<leader>ts",
 			function()
-				vim.cmd("Neotest summary")
+				vim.cmd.Neotest("summary")
 			end,
 			desc = "Toggle test summary",
 		},
 	},
 	config = function()
 		---@module "neotest"
+		local neotest = require("neotest")
+
 		---@type neotest.Config
 		--- @diagnostic disable-next-line: missing-fields
-		require("neotest").setup({
+		local opts = {
 			adapters = {
 				---@module "neotest-vitest"
 				require("neotest-vitest"),
@@ -40,6 +42,7 @@ return {
 				---@module "neotest-golang"
 				require("neotest-golang"),
 			},
-		})
+		}
+		neotest.setup(opts)
 	end,
 }

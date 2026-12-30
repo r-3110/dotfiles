@@ -9,7 +9,6 @@ return {
 			{
 				"<leader>go",
 				function()
-					---@module "oil"
 					require("oil").open()
 				end,
 				desc = "Open Oil Current Buffer Directory",
@@ -17,7 +16,6 @@ return {
 			{
 				"<leader>gO",
 				function()
-					---@module "oil"
 					require("oil").open(".")
 				end,
 				desc = "Open Oil Current Working Directory",

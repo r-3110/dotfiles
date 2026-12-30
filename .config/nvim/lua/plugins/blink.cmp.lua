@@ -5,7 +5,11 @@ local function skk_converting()
 		return false
 	end
 
-	local phase = vim.g["goda_skk#state"].phase
+	-- Goda SKK が実行時に追加する g:goda_skk#state は vim.g の型定義にないため、未初期化の nil も含めて明示する。
+	---@type {["goda_skk#state"]: {phase: string}?}
+	local globals = vim.g
+	local state = globals["goda_skk#state"]
+	local phase = state and state.phase
 	return phase == "input:okurinasi" or phase == "input:okuriari" or phase == "henkan"
 end
 
@@ -24,9 +28,7 @@ return {
 			version = "v2.*",
 			build = "make install_jsregexp",
 			config = function()
-				---@module "luasnip.loaders.from_vscode"
 				require("luasnip.loaders.from_vscode").lazy_load()
-				---@module "luasnip.loaders.from_lua"
 				require("luasnip.loaders.from_lua").load({ paths = { "~/dotfiles/.config/nvim/snippet" } })
 			end,
 		},

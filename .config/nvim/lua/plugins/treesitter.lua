@@ -13,7 +13,6 @@ return {
 		dependencies = {
 			"Hdoc1509/gh-actions.nvim",
 			config = function()
-				---@module "gh-actions.tree-sitter"
 				require("gh-actions.tree-sitter").setup()
 			end,
 		},

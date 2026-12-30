@@ -9,7 +9,6 @@ return {
 	},
 	event = "LspAttach",
 	config = function()
-		---@module "tiny-code-action"
 		require("tiny-code-action").setup({})
 	end,
 }

@@ -7,7 +7,15 @@ return {
 	event = "VeryLazy",
 	config = function()
 		---@module "timber"
-		---@type Timber.InitConfig
-		require("timber").setup()
+		local timber = require("timber")
+
+		-- Timber.InitConfig にない log_watcher の型を補う。
+		---@class TimberSetupOptions: Timber.InitConfig
+		---@field log_watcher? Timber.Watcher.Config
+		local opts = {}
+
+		-- Timber 本体で @class と @param が連続し、EmmyLua が setup を設定テーブルと誤認する。
+		---@diagnostic disable-next-line: call-non-callable
+		timber.setup(opts)
 	end,
 }

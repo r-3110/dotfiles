@@ -126,7 +126,6 @@ return {
 			{
 				"<leader>ac",
 				function()
-					---@module "herdr-context"
 					require("herdr-context").compose()
 				end,
 				mode = { "n", "v" },
@@ -135,7 +134,6 @@ return {
 			{
 				"<leader>ap",
 				function()
-					---@module "herdr-context"
 					require("herdr-context").prompt()
 				end,
 				mode = { "n", "v" },
@@ -144,7 +142,6 @@ return {
 			{
 				"<leader>ay",
 				function()
-					---@module "herdr-context"
 					require("herdr-context").reference()
 				end,
 				mode = { "n", "v" },
@@ -153,7 +150,6 @@ return {
 			{
 				"<leader>aY",
 				function()
-					---@module "herdr-context"
 					require("herdr-context").send()
 				end,
 				mode = { "n", "v" },
@@ -162,7 +158,6 @@ return {
 			{
 				"<leader>ad",
 				function()
-					---@module "herdr-context"
 					require("herdr-context").diagnostics()
 				end,
 				mode = { "n", "v" },
@@ -171,7 +166,6 @@ return {
 			{
 				"<leader>at",
 				function()
-					---@module "herdr-context"
 					require("herdr-context").select_target()
 				end,
 				desc = "Select Herdr Agent",
@@ -179,7 +173,6 @@ return {
 			{
 				"<leader>aa",
 				function()
-					---@module "herdr-context"
 					require("herdr-context").agents()
 				end,
 				desc = "Toggle Herdr Agents",
@@ -187,7 +180,6 @@ return {
 			{
 				"<leader>ar",
 				function()
-					---@module "herdr-context"
 					require("herdr-context").refresh()
 				end,
 				desc = "Refresh Herdr Agents",

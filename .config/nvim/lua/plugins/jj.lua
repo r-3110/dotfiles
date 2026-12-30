@@ -12,7 +12,6 @@ return {
 		-- branch = "main",
 		event = "VeryLazy",
 		config = function()
-			---@module "jj"
 			require("jj").setup({})
 		end,
 	},
@@ -44,7 +43,6 @@ return {
 			{
 				"<Leader>gj",
 				function()
-					---@module "lazyjui"
 					require("lazyjui").open()
 				end,
 				desc = "Open jjui",

@@ -6,7 +6,6 @@ return {
 	keys = { "<space>m", "<space>j", "<space>s" },
 	dependencies = { "nvim-treesitter/nvim-treesitter" },
 	config = function()
-		---@module "treesj"
 		require("treesj").setup({})
 	end,
 }

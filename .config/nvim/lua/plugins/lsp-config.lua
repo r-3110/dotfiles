@@ -29,10 +29,11 @@ return {
 				---@module "lspconfig"
 				---@param opts PluginLspOpts
 				opts = function(_, opts)
-					vim.lsp.config("*", {
-						---@module "blink-cmp"
+					---@type vim.lsp.Config
+					local config = {
 						capabilities = require("blink.cmp").get_lsp_capabilities(),
-					})
+					}
+					vim.lsp.config("*", config)
 
 					vim.lsp.enable({
 						"dartls",
@@ -107,7 +108,7 @@ return {
 				"jsonnet-language-server",
 				"kakehashi",
 				"laravel-ls",
-				"lua-language-server",
+				"emmylua_ls",
 				"markdown-oxide",
 				"phpantom_lsp",
 				"pyright",
@@ -153,9 +154,9 @@ return {
 					},
 					words = { "vim%.uv" },
 				},
+				-- lazy.nvim の型定義を常に読み込むため、LazyPluginSpec を使う際に `---@module "lazy"` は不要。
 				"lazy.nvim",
 				"LazyVim",
-				{ path = "LazyVim", words = { "LazyVim" } },
 				{ path = "wezterm-types", mods = { "wezterm" } },
 				vim.fn.expand("~/.config/jjui/types.lua"),
 			},

@@ -2,7 +2,7 @@
 --@see https://github.com/willelz/nvim-lua-guide-ja/blob/master/README.ja.md
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
 	local lazyrepo = "https://github.com/folke/lazy.nvim.git"
 	local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
 	if vim.v.shell_error ~= 0 then
@@ -17,8 +17,12 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
----@module "lazy"
-require("lazy").setup({
+vim.g.lazyvim_lua_lsp = "emmylua_ls"
+
+-- lazy.nvim は省略した設定に既定値を使う。
+---@type LazyConfig
+---@diagnostic disable-next-line: missing-fields
+local opts = {
 	spec = {
 		-- add LazyVim and import its plugins
 		{ "LazyVim/LazyVim", import = "lazyvim.plugins" },
@@ -56,4 +60,5 @@ require("lazy").setup({
 			},
 		},
 	},
-})
+}
+require("lazy").setup(opts)

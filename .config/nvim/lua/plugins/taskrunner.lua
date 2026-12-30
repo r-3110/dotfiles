@@ -8,14 +8,14 @@ return {
 		{
 			"<leader>tr",
 			function()
-				vim.cmd("OverseerRun")
+				vim.cmd.OverseerRun()
 			end,
 			desc = "Run Task",
 		},
 		{
 			"<leader>to",
 			function()
-				vim.cmd("OverseerToggle")
+				vim.cmd.OverseerToggle()
 			end,
 			desc = "Toggle Task Runner",
 		},

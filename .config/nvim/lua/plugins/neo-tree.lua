@@ -21,6 +21,7 @@ end
 ---@param path string ファイルパス
 ---@param filename string ファイル名
 local get_devicons = function(web_devicons, path, filename)
+	---@type string?
 	local result_filetype = nil
 	for filetype, rules in pairs(file_type.my_filetype_rules) do
 		if path:match(rules.regex) then
@@ -82,13 +83,14 @@ return {
 		},
 		lazy = false, -- neo-tree will lazily load itself
 		---@module "neo-tree"
+		-- neo-tree は無効化中のため、型定義は未インストール。
+		---@diagnostic disable-next-line: type-not-found
 		---@type neotree.Config
 		opts = {
 			default_component_configs = {
 				---@diagnostic disable-next-line: missing-fields
 				icon = {
-					-- luacheck: ignore state
-					provider = function(icon, node, state) -- default icon provider utilizes nvim-web-devicons if available
+					provider = function(icon, node, _state) -- default icon provider utilizes nvim-web-devicons if available
 						if node.type == "file" or node.type == "terminal" then
 							local success, web_devicons = pcall(require, "nvim-web-devicons")
 							local name = node.type == "terminal" and "terminal" or node.name
@@ -126,7 +128,7 @@ return {
 						---@module "nui.tree"
 						---@type NuiTree
 						local tree = state.tree
-						local node = tree:get_node()
+						local node = tree.get_node and tree:get_node()
 						if not node or not node.path then
 							vim.notify("ファイルが選択されていません", vim.log.levels.ERROR)
 							return
@@ -159,6 +161,7 @@ return {
 									"ファイルを移動しました: " .. source_path .. " -> " .. destination_path
 								)
 								-- Neo-tree UI をリフレッシュ
+								---@diagnostic disable-next-line: unresolved-require
 								require("neo-tree.sources.manager").refresh("filesystem")
 							end
 						end)
@@ -176,6 +179,8 @@ return {
 		},
 		config = function()
 			---@module "lsp-file-operations"
+			-- 無効化中のプラグインは未インストール。
+			---@diagnostic disable-next-line: unresolved-require
 			require("lsp-file-operations").setup()
 		end,
 	},
@@ -211,7 +216,6 @@ return {
 			},
 		},
 		config = function()
-			---@module "window-picker"
 			require("window-picker").setup({
 				-- type of hints you want to get
 				-- following types are supported

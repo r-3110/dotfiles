@@ -15,7 +15,6 @@ return {
 				"<Tab>",
 				mode = { "i" },
 				function()
-					---@module "copilot.suggestion"
 					require("copilot.suggestion").accept()
 				end,
 				desc = "Accept Copilot suggestion",
@@ -24,7 +23,6 @@ return {
 				"<C-]>",
 				mode = { "i" },
 				function()
-					---@module "copilot.suggestion"
 					require("copilot.suggestion").next()
 				end,
 				desc = "next Copilot suggestion",
@@ -33,7 +31,6 @@ return {
 				"<C-[",
 				mode = { "i" },
 				function()
-					---@module "copilot.suggestion"
 					require("copilot.suggestion").prev()
 				end,
 				desc = "previous Copilot suggestion",

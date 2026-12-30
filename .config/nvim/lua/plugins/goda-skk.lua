@@ -26,7 +26,8 @@ return {
 			vim.fn["goda_cmp#get_global"]()
 			vim.fn["goda#rebuild"]("cmp")
 		end
-		vim.cmd([[
+		vim.api.nvim_exec2(
+			[[
 			let g:goda_skk#completion_backend = #{
 				\ visible: {-> pum#visible()},
 				\ selected: {-> pum#complete_info().selected},
@@ -34,7 +35,9 @@ return {
 				\ cancel: {-> "\<Cmd>call pum#map#cancel()\<CR>"},
 				\ close: {-> "\<Cmd>call pum#close()\<CR>"},
 				\ }
-		]])
+	]],
+			{}
+		)
 		vim.fn["goda_cmp#enable_cmdline"]()
 
 		local keys = {
