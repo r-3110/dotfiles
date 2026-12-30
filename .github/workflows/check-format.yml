@@ -40,6 +40,8 @@ jobs:
           neovim: true
           version: stable
       - uses: jdx/mise-action@v5
+        with:
+          install_args: cargo:emmylua_check
       - name: Install Neovim plugins
         env:
           XDG_CONFIG_HOME: ${{ github.workspace }}/.config
@@ -49,7 +51,7 @@ jobs:
         run: |
           VIMRUNTIME="$(nvim --headless -u NONE -i NONE -c 'lua io.write(vim.env.VIMRUNTIME)' -c qa)"
           export VIMRUNTIME
-          mise run check-lua
+          mise run --skip-tools check-lua
   deno-lint:
     runs-on: ubuntu-latest
     steps:
