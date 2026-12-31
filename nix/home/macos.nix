@@ -10,7 +10,7 @@
     # macOS only
     macskk
     wezterm
-    raycast
+    tinycast
 
     mise
     colima
